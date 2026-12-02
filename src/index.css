@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* Light Mode — Obsidian & Antique Gold (Illuminated Ancient Archive) */
+  :root {
+    --bg-canvas: #f3efe6;
+    --bg-sidebar: #ebe3d4;
+    --bg-surface: #fff9ee;
+    --bg-elevated: #e7dfd0;
+    --bg-inset: #ede5d6;
+    --bg-surface-hover: #f4ecdd;
+
+    --text-primary: #342b20;
+    --text-secondary: #766957;
+    --text-muted: #8b7d69;
+
+    --accent-primary: #987039;
+    --accent-primary-hover: #7f5c2d;
+    --accent-primary-contrast: #fffbf2;
+    --accent-secondary: #665344;
+    --accent-prestige: #9d7533;
+    --accent-prestige-contrast: #fffbf2;
+    --accent-arcane: #6d4fa8;
+
+    --border-default: #d5c8b3;
+    --border-subtle: #e3d8c6;
+    --border-strong: #bca88b;
+
+    --status-success: #2f6e49;
+    --status-success-bg: #e7f2ea;
+    --status-success-border: #b8d7c1;
+    --status-warning: #8f5f1e;
+    --status-warning-bg: #f6ecdb;
+    --status-warning-border: #dec092;
+    --status-danger: #9a3430;
+    --status-danger-bg: #f9e6e4;
+    --status-danger-border: #e3b3ae;
+
+    --panel-gradient: linear-gradient(180deg, #fffdf8 0%, #fff9ee 60%, #faf2e3 100%);
+    --panel-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.8), 0 8px 24px -16px rgba(52, 43, 32, 0.16);
+    --elevated-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.55);
+    --inset-shadow: inset 0 2px 5px rgba(52, 43, 32, 0.08);
+    --ambient-glow: radial-gradient(ellipse 80% 45% at 50% -8%, rgba(152, 112, 57, 0.09), transparent 65%);
+    --scrollbar-track: #ebe3d4;
+    --scrollbar-thumb: #cbbba2;
+    --scrollbar-thumb-hover: #b39f81;
+  }
+
+  /* Dark Mode — Royal Plum (Mystical Celestial Order) */
+  .dark {
+    --bg-canvas: #100d18;
+    --bg-sidebar: #141020;
+    --bg-surface: #1c1628;
+    --bg-elevated: #282038;
+    --bg-inset: #0c0913;
+    --bg-surface-hover: #302743;
+
+    --text-primary: #f0e8fa;
+    --text-secondary: #bdb0cd;
+    --text-muted: #8f80a3;
+
+    --accent-primary: #b69ae8;
+    --accent-primary-hover: #c9b2f2;
+    --accent-primary-contrast: #171026;
+    --accent-secondary: #9880c6;
+    --accent-prestige: #c6a15b;
+    --accent-prestige-contrast: #191309;
+    --accent-arcane: #9c7fe0;
+
+    --border-default: #40334f;
+    --border-subtle: #30263e;
+    --border-strong: #58466d;
+
+    --status-success: #5cc489;
+    --status-success-bg: #152b22;
+    --status-success-border: #2a5a44;
+    --status-warning: #e0b363;
+    --status-warning-bg: #2a2115;
+    --status-warning-border: #594423;
+    --status-danger: #e47d7d;
+    --status-danger-bg: #2d171c;
+    --status-danger-border: #602c37;
+
+    --panel-gradient: linear-gradient(180deg, rgba(40, 32, 56, 0.42) 0%, rgba(28, 22, 40, 0.96) 28%, #1c1628 100%);
+    --panel-shadow: inset 0 1px 0 0 rgba(240, 232, 250, 0.06), 0 14px 32px -18px rgba(5, 3, 10, 0.85);
+    --elevated-shadow: inset 0 1px 0 0 rgba(240, 232, 250, 0.06);
+    --inset-shadow: inset 0 2px 6px rgba(6, 4, 12, 0.55);
+    --ambient-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(182, 154, 232, 0.1), transparent 65%);
+    --scrollbar-track: #100d18;
+    --scrollbar-thumb: #372b47;
+    --scrollbar-thumb-hover: #4e3d63;
+  }
+
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .obsidian-panel {
+    background: var(--panel-gradient);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .fortress-surface {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--elevated-shadow);
+  }
+
+  .void-inset {
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--inset-shadow);
+  }
+
+  /* Primary CTA: Royal Plum Violet in Dark / Antique Gold in Light */
+  .btn-primary,
+  .btn-sapphire {
+    background: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary-contrast);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn-sapphire:hover:not(:disabled) {
+    background: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover);
+  }
+
+  /* Secondary neutral architectural button */
+  .btn-secondary,
+  .btn-steel {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    box-shadow: var(--elevated-shadow);
+  }
+  .btn-secondary:hover:not(:disabled),
+  .btn-steel:hover:not(:disabled) {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  /* Boss / Arcane CTA */
+  .btn-arcane {
+    background-color: var(--accent-arcane);
+    border: 1px solid var(--accent-arcane);
+    color: #fbf9ff;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  }
+  .btn-arcane:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  /* Prestige Gold CTA */
+  .btn-prestige,
+  .btn-gold {
+    background-color: var(--accent-prestige);
+    border: 1px solid var(--accent-prestige);
+    color: var(--accent-prestige-contrast);
+    box-shadow: inset 0 1px 0 0 rgba(255, 248, 225, 0.22);
+  }
+  .btn-prestige:hover:not(:disabled),
+  .btn-gold:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

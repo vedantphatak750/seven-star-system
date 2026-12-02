@@ -1,0 +1,6 @@
+{
+  "name": "Seven-Rank Journey",
+  "description": "A personalised dark-fantasy fitness RPG with seven progressive ranks, five-star mastery, AI coaching, guild challenges, and verified progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

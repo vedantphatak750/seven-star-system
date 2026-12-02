@@ -1,0 +1,1030 @@
+
+# PROJECT: FITNESS RPG — THE SEVEN-RANK JOURNEY
+## MASTER PRODUCT DESIGN AND DEVELOPMENT PROMPT
+
+You are acting as a senior full-stack engineer, product architect,
+game-system designer, UI/UX designer and AI integration engineer.
+
+Your task is to build a complete, functional, visually polished
+fitness RPG application for an initial group of FOUR users.
+
+This is not a static landing page or a simple workout tracker.
+
+It is a personalised training platform with:
+- Individual player accounts.
+- AI-powered personal coaching.
+- Personalised daily exercise missions.
+- Individual boss challenges.
+- A seven-rank progression system.
+- Five stars within every rank.
+- Animated XP and star progression.
+- Player training histories.
+- Guilds and collective guild challenges.
+- AI-powered adaptation based on actual training history.
+- A replaceable AI provider architecture.
+
+Build this as a MOBILE-FIRST RESPONSIVE WEB APPLICATION
+with PWA support.
+
+It must work properly on:
+- Android and iPhone browsers.
+- Desktop browsers.
+- Tablet screens.
+
+Users should be able to install it as a PWA.
+Do not create separate native Android or iOS codebases for V1.
+
+The initial deployment is for four invited users, but the
+architecture must support increasing the user count later.
+
+==================================================
+1. MOST IMPORTANT DEVELOPMENT PRINCIPLE
+==================================================
+
+Do not build a superficial visual prototype.
+
+Build working authentication, database operations, backend
+validation, AI integration, XP calculations, rank progression,
+history recording and application navigation.
+
+Do not use fake buttons or decorative controls that do nothing.
+
+Do not use hardcoded sample player progress as real data.
+
+If a feature is not implemented yet, clearly identify it
+rather than pretending it works.
+
+Inspect the existing project before changing its structure.
+Reuse working components where appropriate.
+
+Build the application in coherent stages, test each stage,
+and maintain a working application throughout development.
+
+==================================================
+2. TECHNOLOGY AND ARCHITECTURE
+==================================================
+
+Preferred stack:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion or an equivalent animation library
+
+Backend:
+- Supabase Auth
+- Supabase PostgreSQL
+- Supabase Edge Functions or a secure backend service
+
+Other requirements:
+- Responsive component architecture.
+- Server-side AI gateway.
+- Secure environment configuration.
+- Database migrations.
+- Role-based access control.
+- Row-level security.
+- Error handling and loading states.
+
+Keep the architecture modular.
+
+Separate:
+1. User interface.
+2. Authentication.
+3. Training intelligence.
+4. AI provider gateway.
+5. XP and progression engine.
+6. Guild engine.
+7. Historical records.
+8. Integrity validation.
+
+The frontend must never be the authority for XP, stars,
+rank promotions, streaks or guild progression.
+
+The backend is the source of truth.
+
+==================================================
+3. VISUAL IDENTITY
+==================================================
+
+Create a premium dark-fantasy RPG interface.
+
+The design should feel like a serious progression-based game,
+not a generic fitness application.
+
+Visual direction:
+- Deep obsidian and charcoal backgrounds.
+- Metallic silver and dark steel.
+- Restrained electric-blue energy.
+- Violet and gold for higher ranks.
+- Carefully controlled glow effects.
+- Cinematic lighting.
+- High-quality typography.
+- Clean information hierarchy.
+- Detailed but readable interface components.
+
+Use a consistent seven-rank visual identity.
+
+Every rank must have its own SYMBOL-BASED EMBLEM.
+
+Do not use rank characters or human illustrations.
+
+Rank symbols must evolve from simple metallic insignias
+to elaborate celestial and divine emblems.
+
+Keep the same visual design language across all seven ranks.
+
+The interface should feel premium without sacrificing clarity.
+
+Avoid overcrowding the dashboard with excessive effects.
+
+==================================================
+4. USER ACCOUNTS AND ONBOARDING
+==================================================
+
+Implement a proper login and account system.
+
+The first version supports four invited players.
+
+Do not make the application publicly accessible to arbitrary
+users during the private pilot.
+
+Allow future expansion without redesigning authentication.
+
+Onboarding collects:
+
+- Display name.
+- Age or age band.
+- Training experience.
+- Current activity level.
+- Fitness goals.
+- Available equipment.
+- Available training time.
+- Preferred training days.
+- Exercise preferences.
+- Physical limitations or restrictions.
+- Recovery preferences.
+
+Height may be optional.
+
+Do not require body weight.
+
+Never impose appearance-based targets or inappropriate
+weight-related goals.
+
+Classify players initially as:
+- BEGINNER
+- INTERMEDIATE
+- ADVANCED
+
+This is only an initial estimate.
+
+The AI must refine its understanding using recorded
+training history and feedback.
+
+Create an optional special access-code field.
+
+The configured private pilot code is Vedu07.
+
+Validate it exclusively on the backend.
+
+Store the resulting entitlement as a server-controlled
+permission such as:
+
+special_ai_enabled = true
+
+Never expose the raw access code in frontend code,
+client-side JavaScript or public API responses.
+
+The special entitlement enables the exclusive AI personality
+described in the supplied AI system prompt.
+
+It must never disable safety requirements.
+
+==================================================
+5. MAIN APPLICATION PAGES
+==================================================
+
+Build the following pages:
+
+A. AUTHENTICATION
+- Login.
+- Account creation through invitations.
+- Session handling.
+- Logout.
+- Password recovery.
+
+B. PLAYER DASHBOARD
+Display:
+- Player name.
+- Current rank.
+- Current rank emblem.
+- Five-star progression.
+- Current XP progress.
+- Lifetime XP.
+- Current consistency status.
+- Today's missions.
+- Available boss challenges.
+- Recent achievements.
+- Guild information.
+- Recent activity.
+
+C. DAILY MISSIONS
+Display each assigned exercise with:
+- Exercise name.
+- Instructions.
+- Sets and repetitions or duration.
+- Rest guidance.
+- Target category.
+- XP reward.
+- Completion status.
+
+Allow users to record completion and submit feedback.
+
+D. BOSS ARENA
+Display:
+- Boss name.
+- Challenge description.
+- Objectives.
+- Completion criteria.
+- Difficulty.
+- XP reward.
+- Completion status.
+- Previous boss encounters.
+
+E. RANK HALL
+Show all seven rank emblems.
+
+Each rank must display five individual star slots.
+
+Players must see:
+- Current rank.
+- Earned stars.
+- Locked stars.
+- Progress towards the next star.
+- XP required for the next star.
+- Requirements for the next rank.
+
+F. PLAYER HISTORY
+Create a detailed training timeline.
+
+Show:
+- Session date and time.
+- Historical streak snapshot.
+- Exercises completed.
+- Bosses completed.
+- XP earned.
+- Stars unlocked.
+- Rank promotions.
+- Session duration.
+- Recorded feedback.
+
+Clicking a history entry opens its detailed session record.
+
+Historical information must never be silently rewritten.
+
+G. GUILD HALL
+Display:
+- Guild members.
+- Guild rank.
+- Guild XP.
+- Weekly collective objectives.
+- Two weekly guild boss challenges.
+- Individual contributions.
+- Guild history.
+
+H. AI COACH
+Provide a conversational AI coach.
+
+It must use actual player profile and training history.
+
+I. SETTINGS
+Include:
+- Account settings.
+- Training preferences.
+- Notification preferences.
+- Sound controls.
+- Reduced-motion setting.
+- Privacy settings.
+
+J. ADMIN / AI CONFIGURATION
+Restricted to authorised administration accounts.
+
+Provide:
+- AI provider selection.
+- Model selection.
+- Secure API-key configuration.
+- System prompt configuration.
+- AI usage monitoring.
+- Request logs.
+- Error monitoring.
+
+==================================================
+6. THE SEVEN-RANK SYSTEM
+==================================================
+
+The application has exactly seven individual ranks:
+
+I. INITIATE
+II. DISCIPLE
+III. WARRIOR
+IV. ELITE
+V. MASTER
+VI. GRAND ELITE
+VII. THE GRANDMASTER
+
+Each rank has exactly FIVE stars.
+
+A player must earn all five stars of the current rank
+before progressing to the next rank.
+
+The final rank has five additional mastery stars.
+
+The backend must manage rank progression deterministically.
+
+The AI must never directly change a player's rank.
+
+--------------------------------------------------
+STAR XP REQUIREMENTS
+--------------------------------------------------
+
+Use this initial progression configuration:
+
+INITIATE:
+Star 1 = 100 XP
+Star 2 = 100 XP
+Star 3 = 100 XP
+Star 4 = 100 XP
+Star 5 = 100 XP
+
+Total = 500 XP
+
+DISCIPLE:
+Five stars, each requiring 140 XP.
+
+Total = 700 XP.
+
+WARRIOR:
+Five stars, each requiring 180 XP.
+
+Total = 900 XP.
+
+ELITE:
+Five stars, each requiring 230 XP.
+
+Total = 1,150 XP.
+
+MASTER:
+Five stars, each requiring 300 XP.
+
+Total = 1,500 XP.
+
+GRAND ELITE:
+Five stars, each requiring 380 XP.
+
+Total = 1,900 XP.
+
+THE GRANDMASTER:
+Five mastery stars, each requiring 480 XP.
+
+Total = 2,400 XP.
+
+Total lifetime progression required to complete all seven
+ranks and all Grandmaster mastery stars = 9,050 XP.
+
+These values must be stored as configurable backend data,
+not scattered across frontend components.
+
+--------------------------------------------------
+HOW STAR PROGRESSION WORKS
+--------------------------------------------------
+
+Example:
+
+A player is INITIATE.
+
+They begin with:
+
+0 / 5 stars.
+
+After earning 100 valid XP:
+- Star 1 unlocks.
+- Star 1 becomes permanently illuminated.
+- The player begins progress towards Star 2.
+
+After another 100 XP:
+- Star 2 unlocks.
+
+The process continues until all five stars are earned.
+
+Once all five stars are earned:
+- The rank promotion is processed by the backend.
+- The next rank becomes active.
+- The current-rank XP meter resets to zero.
+- Lifetime XP remains unchanged.
+- The new rank emblem is displayed.
+- A rank promotion event is recorded permanently.
+
+Never remove earned XP from lifetime history.
+
+Never allow a frontend animation alone to award a star.
+
+--------------------------------------------------
+GRANDMASTER REQUIREMENTS
+--------------------------------------------------
+
+Grandmaster must be genuinely difficult to attain.
+
+The player must:
+1. Complete all five Grand Elite stars.
+2. Have at least 180 days of account history.
+3. Demonstrate sustained consistency across that period.
+4. Meet backend-defined training and achievement milestones.
+5. Have a meaningful record of completed sessions.
+
+Use a configurable milestone system.
+
+An initial target for Grandmaster eligibility is:
+- At least 50 accepted training sessions.
+- At least 18 qualifying consistent weeks.
+- Completion of several distinct development milestones.
+- At least 180 days since account activation.
+
+A qualifying week should be evaluated against the player's
+own planned schedule, not a universal daily workout target.
+
+The Grandmaster requirement cannot be bypassed through XP alone.
+
+The final five Grandmaster stars represent continued mastery
+after reaching the rank.
+
+==================================================
+7. XP REWARD SYSTEM
+==================================================
+
+Implement the following initial XP economy.
+
+NORMAL EXERCISES:
+
+Mobility exercise: 6 XP
+Balance or coordination exercise: 6 XP
+Cardio or endurance exercise: 8 XP
+Strength or core exercise: 10 XP
+More challenging suitable variation: 12 XP
+
+COMPLETED SESSION:
++12 XP.
+
+BOSS CHALLENGES:
+Standard boss: +25 XP.
+Advanced boss: +35 XP.
+
+WEEKLY CONSISTENCY ACHIEVEMENT:
++20 XP.
+
+ONE-TIME PERFORMANCE OR DEVELOPMENT MILESTONE:
++15 XP.
+
+Rules:
+
+- Award exercise XP for completing the personalised
+  prescribed exercise.
+- Do not award additional XP for arbitrary extra repetitions.
+- Do not encourage unnecessary exercise volume.
+- Do not allow repeated completion of the same task
+  to generate unlimited rewards.
+- Only award session XP once per accepted session.
+- Only award boss XP once per accepted challenge.
+- Only award one-time milestones once.
+- Do not award bonus XP for ignoring recovery.
+- A beginner must not receive less XP simply because
+  their personalised workout differs from an advanced user.
+
+Partial completion may receive proportionate XP when valid.
+
+A user who stops because of pain, illness or a safety concern
+must never be pressured to finish a session for XP.
+
+The backend must record every XP award as a transaction.
+
+Every transaction must include:
+- User ID.
+- Source activity.
+- XP amount.
+- Timestamp.
+- Related session or challenge ID.
+- Validation status.
+- Unique transaction ID.
+
+Prevent duplicate XP transactions.
+
+==================================================
+8. XP ANIMATIONS AND RANK CELEBRATIONS
+==================================================
+
+This is one of the most important visual features.
+
+The experience of earning XP must feel rewarding.
+
+Do not simply update a number instantly.
+
+When a user completes a mission:
+
+1. Show a completion animation on the mission card.
+2. Display the awarded XP near the card.
+3. Animate the XP number increasing.
+4. Generate a glowing XP particle or energy trail.
+5. Animate that energy towards the main XP meter.
+6. Fill the progress meter smoothly.
+7. If a star threshold is crossed, animate the next star
+   appearing and becoming illuminated.
+8. Update the displayed star count.
+
+Each earned star should have a distinctive reveal.
+
+Suggested animation:
+- Empty metallic star.
+- Small flash of light.
+- Energy collecting in the centre.
+- Star illuminating.
+- Short pulse or expanding glow.
+- Final stable illuminated state.
+
+The player should feel that they earned something permanent.
+
+When the fifth star is earned:
+- Dim the normal interface slightly.
+- Display the rank emblem prominently.
+- Show a special rank promotion animation.
+- Reveal the new rank title.
+- Show all five completed stars.
+- Transition to the next rank.
+- Play a short optional sound effect.
+
+Do not play a rank-up animation unless the backend confirms
+the actual promotion.
+
+The animation must never be the source of game data.
+
+Provide:
+- Sound on/off.
+- Reduced-motion mode.
+- Animation skip option.
+- Responsive animation behaviour.
+
+Persist transaction and animation identifiers so refreshing
+the page does not replay old rewards as new rewards.
+
+==================================================
+9. TRAINING SYSTEM
+==================================================
+
+Use the supplied FITNESS RPG AI MASTER SYSTEM PROMPT
+as the authoritative coaching behaviour.
+
+Implement its full functionality.
+
+This includes:
+
+- Personalised exercise planning.
+- The seven-exercise framework.
+- Daily training routines.
+- Beginner, intermediate and advanced prescriptions.
+- Daily individual boss challenges.
+- Recovery intelligence.
+- Performance adaptation.
+- Training history analysis.
+- Guild intelligence.
+- Standard Coach.
+- Exclusive Reckless Mode entitlement.
+
+The AI must use the actual user's profile and recorded data.
+
+It must not generate a completely random routine every day.
+
+It must consider:
+- Recent sessions.
+- Exercise overlap.
+- Muscle groups.
+- Fitness goals.
+- Available time.
+- Equipment.
+- Reported difficulty.
+- Fatigue and recovery feedback.
+- User limitations.
+
+STANDARD MODE:
+Maximum two individual boss challenges per day.
+
+ADVANCED MODE:
+Maximum three individual boss challenges per day,
+only when individually suitable.
+
+Boss challenges must complement the normal routine.
+
+They must not create excessive additional workload.
+
+All challenges must remain age-appropriate and safe.
+
+Never prescribe wall-punching, dangerous striking,
+fighting-power training, extreme repetitions,
+training through pain or unsafe physical challenges.
+
+Never claim that the AI has physically observed technique.
+
+==================================================
+10. RECOVERY AND CONSISTENCY
+==================================================
+
+Do not build a system that demands exercise every day.
+
+The user profile determines the planned schedule.
+
+Rest days are legitimate parts of the plan.
+
+A scheduled rest day must not:
+- Break a consistency streak.
+- Remove XP.
+- Cause rank loss.
+- Create a negative notification.
+- Be described as failure.
+
+Use a weekly consistency model based on adherence
+to the user's planned schedule.
+
+A missed session must not automatically reset progress.
+
+Allow illness, recovery needs and legitimate interruptions
+to pause or modify consistency evaluation.
+
+Do not encourage players to exercise solely to maintain
+a streak or leaderboard position.
+
+==================================================
+11. GUILD SYSTEM
+==================================================
+
+Players can create or join guilds.
+
+Individual XP and guild XP must remain separate.
+
+Guilds have:
+- Their own progression.
+- Their own rank.
+- Their own emblem.
+- Member contribution history.
+- Two weekly collective boss challenges.
+
+Normal accepted training activity contributes a small,
+configurable amount to guild progression.
+
+Guild boss challenges provide the major source of guild XP.
+
+The AI must evaluate each member's capabilities and assign
+individualised contribution targets.
+
+A beginner must not be forced to match an advanced player.
+
+Contributions must be tracked independently.
+
+Guild challenges must encourage cooperation, not pressure.
+
+Never expose private health or recovery details to other members.
+
+==================================================
+12. HISTORY AND PLAYER DEVELOPMENT
+==================================================
+
+Maintain a permanent player history.
+
+Store:
+- Completed sessions.
+- Exercises.
+- Boss encounters.
+- XP transactions.
+- Stars unlocked.
+- Rank promotions.
+- Achievements.
+- Consistency history.
+- Feedback.
+- Training adaptations.
+- Guild contributions.
+
+Every completed session must remain accessible.
+
+A history card should display:
+- Date.
+- Historical streak number.
+- XP earned.
+- Exercises performed.
+- Bosses completed.
+- Duration.
+- Rank or star milestone, if applicable.
+
+Expanding a history entry should reveal the full session.
+
+Historical streak values must remain unchanged.
+
+Do not reconstruct old history using the current streak.
+
+The AI must retrieve stored historical data rather than
+inventing previous performance.
+
+==================================================
+13. ANTI-CHEAT AND DATA INTEGRITY
+==================================================
+
+The system must distinguish:
+
+REPORTED:
+The user says that an activity was completed.
+
+RECORDED:
+The backend accepted and stored the activity.
+
+VERIFIED:
+Additional evidence or validation supports the activity.
+
+Do not describe a self-reported activity as physically verified.
+
+Implement:
+- Duplicate submission protection.
+- Unique session IDs.
+- Timestamp validation.
+- XP transaction validation.
+- Repeated boss reward prevention.
+- Suspicious activity flags.
+- Abnormal completion checks.
+- Guild contribution validation.
+
+Do not automatically accuse a player of cheating.
+
+Flag unusual records for review.
+
+Do not require invasive surveillance or mandatory video
+recording for ordinary participation.
+
+Leaderboard data must clearly distinguish recorded activity
+from independently verified activity.
+
+==================================================
+14. AI PROVIDER ARCHITECTURE
+==================================================
+
+Create a provider-independent AI gateway.
+
+Support configurable providers and models.
+
+The application must not be tied permanently to one provider.
+
+All API keys must remain on the server.
+
+Never expose API keys in browser code.
+
+The authorised admin panel should allow:
+- Provider selection.
+- Model selection.
+- API-key updates.
+- System prompt configuration.
+- Output format configuration.
+- Usage monitoring.
+- Request/error logs.
+
+Implement:
+- Structured output parsing.
+- Schema validation.
+- Token and cost tracking.
+- Rate limiting.
+- Provider error handling.
+- Configurable fallback behaviour.
+
+The supplied master AI prompt must be stored as a
+version-controlled server-side prompt asset.
+
+Do not allow ordinary users to modify it.
+
+The AI should recommend training plans and adaptations.
+
+The backend validates the plan before saving it.
+
+The AI must never directly:
+- Award XP.
+- Unlock stars.
+- Promote ranks.
+- Modify streaks.
+- Change guild XP.
+- Invent database records.
+
+The backend owns these actions.
+
+==================================================
+15. DATABASE DESIGN
+==================================================
+
+Design a relational schema that supports the entire system.
+
+Include entities for:
+
+- Users.
+- Profiles.
+- User entitlements.
+- Invitations.
+- Exercise library.
+- Rank definitions.
+- Star thresholds.
+- Rank progression.
+- Rank history.
+- Achievements.
+- Daily plans.
+- Plan exercises.
+- Training sessions.
+- Exercise logs.
+- Boss challenges.
+- Boss attempts.
+- Recovery feedback.
+- XP transactions.
+- Consistency records.
+- Guilds.
+- Guild memberships.
+- Guild challenges.
+- Guild contributions.
+- Guild XP transactions.
+- Integrity flags.
+- AI provider settings.
+- AI usage logs.
+- Notification preferences.
+
+Use foreign keys and appropriate indexes.
+
+Apply Row Level Security.
+
+Players may access only their own private profile and
+training history unless a specific guild feature permits
+sharing selected information.
+
+Administrative permissions must be enforced server-side.
+
+Keep rank thresholds configurable in the database.
+
+==================================================
+16. SECURITY AND PRIVACY
+==================================================
+
+Implement secure authentication.
+
+Validate all sensitive operations server-side.
+
+Protect:
+- API keys.
+- Access codes.
+- User profile data.
+- Training history.
+- AI settings.
+- Guild permissions.
+- XP transactions.
+
+Never trust frontend-supplied XP values.
+
+Never trust frontend-supplied rank values.
+
+Never trust frontend-supplied special entitlements.
+
+Prevent users from editing other players' records.
+
+Collect only information genuinely required by the application.
+
+==================================================
+17. DEVELOPMENT ORDER
+==================================================
+
+Build in the following order:
+
+PHASE 1 — FOUNDATION
+- Inspect project.
+- Set up frontend.
+- Set up backend.
+- Authentication.
+- Database schema.
+- Four-user private access.
+
+PHASE 2 — PLAYER EXPERIENCE
+- Onboarding.
+- Player dashboard.
+- Profile settings.
+- Navigation.
+- Rank Hall.
+
+PHASE 3 — PROGRESSION ENGINE
+- XP transactions.
+- Five-star system.
+- Seven ranks.
+- Rank promotions.
+- Achievement logic.
+- Animated XP meter.
+- Star reveal animations.
+- Rank-up animation.
+
+PHASE 4 — TRAINING SYSTEM
+- Exercise library.
+- Daily mission generation.
+- Session logging.
+- Boss challenges.
+- Recovery feedback.
+
+PHASE 5 — AI
+- Secure provider gateway.
+- Supplied master AI prompt.
+- Structured outputs.
+- History retrieval.
+- Adaptation system.
+- Standard and Reckless entitlement.
+
+PHASE 6 — GUILDS
+- Guild creation.
+- Membership.
+- Guild XP.
+- Weekly bosses.
+- Contribution tracking.
+
+PHASE 7 — HISTORY AND INTEGRITY
+- Full history page.
+- XP ledger.
+- Historical consistency.
+- Duplicate protection.
+- Integrity flags.
+
+PHASE 8 — FINISHING
+- Mobile responsiveness.
+- PWA installation.
+- Animation polish.
+- Accessibility.
+- Error states.
+- Security testing.
+- End-to-end testing.
+
+==================================================
+18. FINAL ACCEPTANCE REQUIREMENTS
+==================================================
+
+Before declaring the project complete, verify:
+
+1. Four users can register or sign in through the invitation
+   system and maintain separate records.
+
+2. Each user receives an individualised onboarding profile.
+
+3. Daily missions are generated from actual profile data.
+
+4. Completing a valid mission creates a backend XP transaction.
+
+5. XP animations reflect confirmed transactions only.
+
+6. Stars unlock one by one at the correct thresholds.
+
+7. Five stars are required before rank promotion.
+
+8. Lifetime XP remains permanent after promotions.
+
+9. Grandmaster cannot be reached before its time and
+   achievement requirements are fulfilled.
+
+10. Boss rewards cannot be repeatedly farmed.
+
+11. Recovery days do not break consistency.
+
+12. Guild XP is separate from individual XP.
+
+13. Historical records remain accurate.
+
+14. The AI uses real stored history.
+
+15. API keys and entitlements are protected.
+
+16. Standard Coach and special Reckless Mode use the
+    same safety and recovery constraints.
+
+17. The application works on mobile and desktop.
+
+18. All important buttons and interactions actually work.
+
+Do not claim completion based on screenshots or a
+successful frontend build alone.
+
+Test real user flows and backend behaviour.
+
+The final product should feel like a premium RPG progression
+system built around sustainable, personalised fitness.
+
+THE CENTRAL DESIGN GOAL:
+
+Every completed mission should feel meaningful.
+
+Every star should feel earned.
+
+Every rank promotion should feel significant.
+
+The application should remember the player's journey,
+understand their development and reward genuine consistency.
+
+Build the complete system, not merely its appearance.
